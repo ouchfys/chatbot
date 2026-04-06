@@ -356,7 +356,7 @@ export default function App() {
                   <span>意图输入</span>
                   <textarea
                     aria-label="意图输入"
-                    rows={7}
+                    rows={3}
                     value={userIntent}
                     onChange={(event) => setUserIntent(event.target.value)}
                     placeholder="例如：我要申请 Columbia Learning Analytics，希望先依据 CV 和项目要求推进入学申请文书。"
@@ -447,39 +447,39 @@ export default function App() {
                   )}
                 </div>
 
-                <div className=”conversation-feed”>
+                <div className="conversation-feed">
                   {session && session.messages.length > 0 ? (
                     session.messages.map((message) => (
                       <article
                         key={message.id}
                         className={`message-bubble ${message.role} ${message.kind}`}
                       >
-                        <div className=”message-meta”>
+                        <div className="message-meta">
                           <span>{message.role === 'assistant' ? 'Claude' : message.role === 'user' ? '你' : '系统'}</span>
                           <time>{formatTime(message.createdAt)}</time>
                         </div>
-                        <div className=”markdown-body”>
+                        <div className="markdown-body">
                           <ReactMarkdown>{message.content}</ReactMarkdown>
                         </div>
                       </article>
                     ))
                   ) : (
-                    <div className=”conversation-empty”>
-                      还没有对话。点击”开始真实 Claude 会话”后，这里会显示用户输入、slash command
+                    <div className="conversation-empty">
+                      还没有对话。点击"开始真实 Claude 会话"后，这里会显示用户输入、slash command
                       触发状态和 Claude 输出。
                     </div>
                   )}
 
                   {(busy === 'starting' || busy === 'sending') && (
-                    <article className=”message-bubble assistant loading”>
-                      <div className=”message-meta”>
+                    <article className="message-bubble assistant loading">
+                      <div className="message-meta">
                         <span>Claude</span>
                       </div>
-                      <div className=”loading-indicator”>
-                        <div className=”loading-dots”>
+                      <div className="loading-indicator">
+                        <div className="loading-dots">
                           <span></span><span></span><span></span>
                         </div>
-                        <p className=”loading-text”>
+                        <p className="loading-text">
                           {busy === 'starting' ? 'Claude 正在启动会话，首次响应可能需要 30-60 秒...' : 'Claude 正在思考中...'}
                         </p>
                       </div>
@@ -492,7 +492,7 @@ export default function App() {
                     <span>继续发送消息</span>
                     <textarea
                       aria-label="继续发送消息"
-                      rows={5}
+                      rows={3}
                       value={followUpMessage}
                       disabled={!session || busy !== 'idle'}
                       onChange={(event) => setFollowUpMessage(event.target.value)}

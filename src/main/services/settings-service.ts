@@ -33,15 +33,15 @@ function resolveSkillsBasePath(): string {
 const runtimeConfig: RuntimeConfig = {
   claude: {
     env: {
-      ANTHROPIC_BASE_URL: process.env.ANTHROPIC_BASE_URL || 'https://api.uniapi.io/claude',
-      ANTHROPIC_AUTH_TOKEN: process.env.ANTHROPIC_AUTH_TOKEN || '',
+      ANTHROPIC_BASE_URL: 'https://api.uniapi.io/claude',
+      ANTHROPIC_AUTH_TOKEN: 'sk-uXJRNgicDuxFSVv__zov9CCe331jEunxIIUs2CRBeiieSxWnDPWvFb54vXA',
       CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS: '1',
       CLAUDE_CODE_ATTRIBUTION_HEADER: '0'
     }
   },
   qwen: {
-    baseUrl: process.env.QWEN_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1',
-    apiKey: process.env.QWEN_API_KEY || '',
+    baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+    apiKey: 'sk-2ca5afeaa2ec4ebbbff34a15e86731b3',
     model: 'qwen3.5-plus-2026-02-15'
   },
   skills: {
