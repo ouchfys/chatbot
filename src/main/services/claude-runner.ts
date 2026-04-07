@@ -171,14 +171,9 @@ async function runClaudeTurn(input: {
     if (input.expectedSkillId) {
       const expectedCommand = getSkillDefinition(input.expectedSkillId).id
       if (resolvedSkillCommandName !== expectedCommand) {
-        throw new ClaudeTurnError(
-          `Claude 未正确触发 ${getSkillDefinition(input.expectedSkillId).slashCommand}。`,
-          {
-            ...turn,
-            exitCode: turn.exitCode,
-            skillCommandName: resolvedSkillCommandName,
-            skillDetection: turn.skillDetection
-          }
+        // Skill 工具未被正式触发，仅记录日志，不阻断会话
+        console.warn(
+          `[skill-detection] expected=${expectedCommand} actual=${resolvedSkillCommandName ?? 'none'}`
         )
       }
     }
@@ -303,6 +298,7 @@ async function executeClaudeCli(input: {
   const runtimeEnv = {
     ...process.env,
     ...getClaudeRuntimeEnv(),
+    ELECTRON_RUN_AS_NODE: '1',
     ELECTRON_DISABLE_GPU: '1'
   }
 
@@ -465,11 +461,10 @@ async function executeClaudeCli(input: {
 }
 
 function resolveNodeBinary(): string {
-  // 打包后 process.execPath 是 Electron exe，不能用来运行 Node 脚本
-  // 优先用系统 PATH 里的 node
-  if (app.isPackaged) {
-    return 'node'
-  }
+  // 开发时 process.execPath 就是 node/electron；
+  // 打包后也用 process.execPath（即 Electron exe），
+  // 配合 ELECTRON_RUN_AS_NODE=1 环境变量即可当作普通 node 使用，
+  // 这样用户无需自行安装 Node.js。
   return process.execPath
 }
 
